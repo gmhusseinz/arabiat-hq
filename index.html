@@ -7,53 +7,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="قيادة المهندسين" />
   <meta name="theme-color" content="#ffffff" />
-  <title>بوابة قيادة فرع المهندسين — Arabiat Egypt (Command Center v1.0)</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Cairo Arabic Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: { sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'] }
-          }
-        }
-      };
-    }
-  </script>
-  <style>
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-    body {
-      font-family: 'Cairo', system-ui, sans-serif;
-      background-color: #f5f7fb;
-      color: #0f172a;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-    }
-    @media (max-width: 768px) {
-      input, select, textarea { font-size: 16px !important; }
-    }
-    .safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Calm Executive Top Bar -->
-  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-40 shadow-[0_1px_4px_rgba(15,23,42,0.04)]">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-slate-900 to-blue-800 text-white font-black text-base flex items-center justify-center shadow-sm shrink-0">
-          AE
-        </div>
-        <div class="min-w-0">
+  <title>بوابة قيادة فرع المهندسين — Arabiat Egypt (Command Center v1.1)</title>
+<!-- ... existing code ... -->
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">بوابة قيادة فرع المهندسين</h1>
             <span class="text-[11px] font-black bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full">Arabiat Egypt</span>
-            <span class="text-[10px] font-extrabold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">Capstone v1.0</span>
+            <span class="text-[10px] font-extrabold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">Capstone v1.1</span>
           </div>
           <p class="text-[11px] font-bold text-slate-500 mt-0.5 truncate">
             المعرض + جراج 1 + جراج 2 • مركز التحكم الموحد لمدير المبيعات والفريق
@@ -67,6 +26,9 @@
           <span class="w-2 h-2 rounded-full bg-slate-400"></span>
           <span>فحص مخزون اليوم...</span>
         </div>
+        <button id="header-mgr-app-btn" type="button" onclick="handleManagerAppClick()" class="cursor-pointer min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 text-xs font-black shadow-sm transition flex items-center gap-1.5">
+          <span>📱</span> <span id="header-mgr-app-label">ربط تطبيق المدير</span>
+        </button>
         <button type="button" onclick="openGroupLaunchModal()" class="cursor-pointer min-h-[38px] px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
           <span>📲</span> رسالة الإطلاق للفريق
         </button>
@@ -75,303 +37,37 @@
         </button>
       </div>
     </div>
-
-    <!-- Clean 3-Tab Switcher -->
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 pb-2.5">
-      <nav class="grid grid-cols-3 sm:inline-flex gap-1.5 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70" role="tablist">
-        <button id="tab-btn-1" type="button" onclick="switchTab(1)" class="cursor-pointer min-h-[38px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-white text-blue-700 shadow-sm transition">
-          🏢 لوحة القيادة والأدوات
-        </button>
-        <button id="tab-btn-2" type="button" onclick="switchTab(2)" class="cursor-pointer min-h-[38px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
-          👥 فريق المبيعات (6)
-        </button>
-        <button id="tab-btn-3" type="button" onclick="switchTab(3)" class="cursor-pointer min-h-[38px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
-          ✅ روتين الصباح والخميس
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-5 space-y-6 safe-pb">
-
-    <!-- ========================================================= -->
-    <!-- TAB 1: EXECUTIVE COMMAND OVERVIEW & LIVE TOOLS            -->
-    <!-- ========================================================= -->
-    <section id="tab-panel-1" class="space-y-6">
-
-      <!-- Executive Welcome Banner -->
-      <div class="bg-gradient-to-l from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-md">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <div id="today-arabic-date" class="text-xs font-bold text-blue-200">—</div>
-            <h2 class="text-xl sm:text-2xl font-black tracking-tight">منظومة إدارة فرع المهندسين الذكية (Showroom OS)</h2>
-            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              كل أدوات الأسابيع الستة في شاشة واحدة: متابعة الـ 6 بائعين لحظيًا، حاسبة التمويل للبنوك الـ 4 وعرض Audi 0%، مركز المخزون والبحث السريع، وحوكمة الأداء.
-            </p>
-          </div>
-          <div class="grid grid-cols-3 gap-2.5 shrink-0">
-            <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center">
-              <div class="text-xl font-black text-emerald-300">6</div>
-              <div class="text-[11px] font-bold text-slate-200">بائعين مربوطين</div>
-            </div>
-            <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center">
-              <div id="kpi-apps-ready" class="text-xl font-black text-amber-300">0 / 6</div>
-              <div class="text-[11px] font-bold text-slate-200">تطبيقات الموبايل</div>
-            </div>
-            <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center">
-              <div id="kpi-morning-pct" class="text-xl font-black text-blue-300">0%</div>
-              <div class="text-[11px] font-bold text-slate-200">روتين اليوم</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Primary Live Tools (The 4 Pillars) -->
-      <div class="space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="text-sm sm:text-base font-black text-slate-900">🚀 الأدوات الحية اليومية (دخول مباشر بضغطة زر)</h3>
-          <span class="text-[11px] font-bold text-slate-500">تعمل على الكمبيوتر والآيفون والأندرويد</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-
-          <!-- Tool 1: Inventory Finder + GitHub stock.json Update -->
-          <div class="bg-white rounded-3xl border border-emerald-200/90 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl">🚗</div>
-                <span class="text-[11px] font-black bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full">حي 24/7</span>
-              </div>
-              <h4 class="text-base font-black text-slate-900">مركز المخزون والبحث السريع</h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                اليومية + الأمانة + KGM بـ 4 فلاتر متدرجة، رادارات التقادم والـ PDI، وتوليد تقرير الوكلاء الثلاثة.
-              </p>
-            </div>
-            <div class="space-y-2">
-              <a href="https://gmhusseinz.github.io/arabiat-inventory/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[42px] rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-sm transition">
-                <span>🔍</span> فتح مركز المخزون الحي ↗
-              </a>
-              <a href="https://github.com/gmhusseinz/arabiat-inventory" target="_blank" rel="noopener noreferrer" class="w-full min-h-[38px] rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition">
-                <span>⬆️</span> رفع تحديث stock.json على GitHub
-              </a>
-            </div>
-          </div>
-
-          <!-- Tool 2: F&I Simulator -->
-          <div class="bg-white rounded-3xl border border-blue-200/90 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">🏦</div>
-                <span class="text-[11px] font-black bg-rose-50 text-rose-700 px-2.5 py-0.5 rounded-full">Audi 0%</span>
-              </div>
-              <h4 class="text-base font-black text-slate-900">حاسبة عروض التمويل (F&amp;I)</h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                مقارنة فورية لـ 4 بنوك (الزراعي، القاهرة، SAIB، ADIB) + حملة Audi الحصرية + الاستبدال وواتساب مباشر.
-              </p>
-            </div>
-            <div class="space-y-2">
-              <a href="https://gmhusseinz.github.io/arabiat-fi/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[42px] rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-sm transition">
-                <span>🧮</span> فتح حاسبة التمويل الحية ↗
-              </a>
-              <a href="https://github.com/gmhusseinz/arabiat-fi" target="_blank" rel="noopener noreferrer" class="w-full min-h-[38px] rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition">
-                <span>⚙️</span> مستودع حاسبة التمويل (GitHub)
-              </a>
-            </div>
-          </div>
-
-          <!-- Tool 3: Master Branch Dashboard v2.3 -->
+<!-- ... existing code ... -->
+          <!-- Tool 3: Master Branch Dashboard v2.3 & Manager Mobile App -->
           <div class="bg-white rounded-3xl border border-indigo-200/90 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl">📊</div>
                 <span class="text-[11px] font-black bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">v2.3 حي</span>
               </div>
-              <h4 class="text-base font-black text-slate-900">ملف إدارة الفرع التجميعي</h4>
+              <h4 class="text-base font-black text-slate-900">ملف إدارة الفرع وتطبيق المدير</h4>
               <p class="text-xs text-slate-500 leading-relaxed">
-                اللوحة المركزية التي تجمع تلقائيًا كل متابعات ومبيعات وعمولات البائعين الستة وتنبيهات التدقيق.
+                اللوحة المركزية وتطبيق موبايل المدير لمتابعة البائعين الستة والعمولات ورادار التعارض لحظيًا.
               </p>
             </div>
             <div class="space-y-2">
-              <a href="https://docs.google.com/spreadsheets/d/1whdY7BU_c2O9Me5MWmFSQhfQvI-L2ANPNvr4xf4PZYs/edit" target="_blank" rel="noopener noreferrer" class="w-full min-h-[42px] rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-sm transition">
+              <div class="flex items-center gap-1.5">
+                <button id="card-mgr-app-btn" type="button" onclick="handleManagerAppClick()" class="cursor-pointer flex-1 min-h-[42px] rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black flex items-center justify-center gap-1.5 shadow-sm transition">
+                  <span>📱</span> <span id="card-mgr-app-label">ربط تطبيق موبايل المدير</span>
+                </button>
+                <button type="button" onclick="openManagerUrlModal()" title="تعديل رابط تطبيق المدير" class="cursor-pointer w-10 min-h-[42px] rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-black flex items-center justify-center shrink-0 transition">
+                  ✏️
+                </button>
+              </div>
+              <a href="https://docs.google.com/spreadsheets/d/1whdY7BU_c2O9Me5MWmFSQhfQvI-L2ANPNvr4xf4PZYs/edit" target="_blank" rel="noopener noreferrer" class="w-full min-h-[40px] rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-sm transition">
                 <span>📈</span> فتح ملف الإدارة التجميعي ↗
               </a>
-              <a href="https://drive.google.com/drive/search?q=Master%20Keys%20Hub" target="_blank" rel="noopener noreferrer" class="w-full min-h-[38px] rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition">
+              <a href="https://drive.google.com/drive/search?q=Master%20Keys%20Hub" target="_blank" rel="noopener noreferrer" class="w-full min-h-[36px] rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition">
                 <span>🔑</span> فتح القوائم المركزية (Master Keys)
               </a>
             </div>
           </div>
-
-          <!-- Tool 4: Governance + Training Sandbox -->
-          <div class="bg-white rounded-3xl border border-amber-200/90 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl">📜</div>
-                <span class="text-[11px] font-black bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-full">حوكمة + تدريب</span>
-              </div>
-              <h4 class="text-base font-black text-slate-900">الحوكمة والبيئة التدريبية</h4>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                مستند الحوكمة المركزي الموثق، والنسخة التدريبية الاحتياطية لتجربة أي تحديث جديد قبل تعميمه.
-              </p>
-            </div>
-            <div class="space-y-2">
-              <a href="https://docs.google.com/document/d/149rbNOL5ZuYRwc9X8_QDYMMxCEX1BTxdpnRp7K-j8t8/edit" target="_blank" rel="noopener noreferrer" class="w-full min-h-[42px] rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-sm transition">
-                <span>📘</span> مستند الحوكمة المركزي ↗
-              </a>
-              <div class="grid grid-cols-2 gap-1.5">
-                <a href="https://script.google.com/macros/s/AKfycbxo3KKE_seifnCw3uug1xE-06rTbVAKhEi186M7X-gATmoJYxec3M028EECkzC5rIUR/exec" target="_blank" rel="noopener noreferrer" class="min-h-[38px] rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-extrabold flex items-center justify-center gap-1 transition">
-                  <span>📱</span> تطبيق التدريب
-                </a>
-                <a href="https://docs.google.com/spreadsheets/d/1Z64OGyWLY01frPH3_HuM1qIONOj_eYZB5IliHMCVaQw/edit" target="_blank" rel="noopener noreferrer" class="min-h-[38px] rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-extrabold flex items-center justify-center gap-1 transition">
-                  <span>🧪</span> شيت التدريب
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Quick Mohandessin 3-Zone Architecture Strip -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="text-sm font-black text-slate-900">📍 هيكل فرع المهندسين المعتمد داخل المنظومة</h3>
-          <button type="button" onclick="switchTab(2)" class="cursor-pointer text-xs font-extrabold text-blue-600 hover:underline">إدارة البائعين الـ 6 ←</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-2xl bg-blue-50/60 border border-blue-200/80 p-3.5">
-            <div class="text-xs font-black text-blue-800">1. المعرض (الصالة الرئيسية)</div>
-            <p class="text-[11px] font-semibold text-slate-600 mt-1">السيارات الجاهزة للتسليم الفوري بدون ملاحظات — أولوية عرض حملة Audi 0% والسيارات السليمة.</p>
-          </div>
-          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
-            <div class="text-xs font-black text-slate-800">2. جراج 1 (الجراج الأول للفرع)</div>
-            <p class="text-[11px] font-semibold text-slate-600 mt-1">التخزين المؤقت للسيارات الجاهزة أو المعزولة إداريًا/فنيًا بعيدًا عن واجهة الصالة.</p>
-          </div>
-          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
-            <div class="text-xs font-black text-slate-800">3. جراج 2 (الجراج الثاني للفرع)</div>
-            <p class="text-[11px] font-semibold text-slate-600 mt-1">مخزون التدوير السريع للسحب الفوري إلى الصالة فور تسليم أي سيارة من المعرض.</p>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 2: THE 6 SALES REPS ROSTER & MOBILE APP LINKS         -->
-    <!-- ========================================================= -->
-    <section id="tab-panel-2" class="hidden space-y-4">
-      <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base font-black text-slate-900">👥 فريق مبيعات فرع المهندسين (6 بائعين)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">
-            افتح شيت أي بائع بضغطة زر، وسجّل رابط <strong>تطبيق الموبايل (`Apps Script`)</strong> الخاص به هنا فور نشره ليصبح لديك زر فتح وزر نسخ رسالة التثبيت لكل بائع.
-          </p>
-        </div>
-        <button type="button" onclick="openGroupLaunchModal()" class="cursor-pointer min-h-[40px] px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm transition">
-          📲 رسالة إطلاق جروب الفرع
-        </button>
-      </div>
-
-      <div id="reps-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        <!-- Rendered dynamically by JS -->
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 3: INTERACTIVE MORNING & THURSDAY EXECUTIVE ROUTINES  -->
-    <!-- ========================================================= -->
-    <section id="tab-panel-3" class="hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-
-        <!-- Morning Routine (3 Minutes) -->
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <h2 class="text-base font-black text-slate-900">☀️ روتين الصباح اليومي (3 دقائق)</h2>
-              <p class="text-xs text-slate-500">تحديث مخزون اليوم تلقائيًا للفرع كله ومتابعة جودة المتابعات</p>
-            </div>
-            <button type="button" onclick="resetRoutine('morning')" class="cursor-pointer text-xs font-extrabold text-slate-500 hover:text-rose-600 bg-slate-100 px-3 py-1.5 rounded-xl transition">
-              🔄 يوم جديد
-            </button>
-          </div>
-          <div id="morning-checklist" class="space-y-2.5"></div>
-        </div>
-
-        <!-- Thursday Executive Routine (15 Minutes) -->
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <h2 class="text-base font-black text-slate-900">📅 روتين الخميس التنفيذي (15 دقيقة)</h2>
-              <p class="text-xs text-slate-500">تشغيل وكلاء المخزون والاجتماع الفردي مع البائعين الـ 6</p>
-            </div>
-            <button type="button" onclick="resetRoutine('thursday')" class="cursor-pointer text-xs font-extrabold text-slate-500 hover:text-rose-600 bg-slate-100 px-3 py-1.5 rounded-xl transition">
-              🔄 أسبوع جديد
-            </button>
-          </div>
-          <div id="thursday-checklist" class="space-y-2.5"></div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="mt-auto bg-white border-t border-slate-200/80 py-3 px-4 text-center">
-    <p class="text-[11px] font-bold text-slate-400">
-      Arabiat Egypt — فرع المهندسين | مشروع التخرج التطبيقي (AI Builder for Automotive Sales Leadership)
-    </p>
-  </footer>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 1: EDIT REP MOBILE APP URL                          -->
-  <!-- ========================================================= -->
-  <div id="rep-url-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-5 space-y-4 border border-slate-200">
-      <div class="flex items-center justify-between">
-        <h3 id="rep-modal-title" class="text-sm font-black text-slate-900">📱 ربط تطبيق الموبايل للبائع</h3>
-        <button type="button" onclick="closeRepUrlModal()" class="cursor-pointer w-8 h-8 rounded-full bg-slate-100 font-black text-slate-600">✕</button>
-      </div>
-      <p class="text-xs text-slate-500 leading-relaxed">
-        بعد نشر <strong>Apps Script</strong> داخل شيت هذا البائع، الصق رابط الـ Web App (<code class="bg-slate-100 px-1 rounded">https://script.google.com/macros/s/.../exec</code>) هنا لحفظه في بوابتك.
-      </p>
-      <input id="rep-modal-id" type="hidden" />
-      <input id="rep-modal-url-input" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full min-h-[44px] rounded-2xl border border-slate-300 px-3 py-2 text-xs font-mono font-bold text-slate-800 outline-none focus:border-blue-500" />
-      <div class="flex items-center justify-end gap-2">
-        <button type="button" onclick="closeRepUrlModal()" class="cursor-pointer px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">إلغاء</button>
-        <button type="button" onclick="saveRepMobileUrl()" class="cursor-pointer px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">💾 حفظ الرابط</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 2: GROUP WHATSAPP LAUNCH KIT                        -->
-  <!-- ========================================================= -->
-  <div id="group-launch-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-5 space-y-4 border border-slate-200 max-h-[88dvh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-        <h3 class="text-sm sm:text-base font-black text-slate-900">📲 رسالة الإطلاق الرسمية لجروب فرع المهندسين</h3>
-        <button type="button" onclick="closeGroupLaunchModal()" class="cursor-pointer w-8 h-8 rounded-full bg-slate-100 font-black text-slate-600">✕</button>
-      </div>
-      <textarea id="group-launch-text" rows="12" class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 text-xs font-bold text-slate-800 leading-relaxed outline-none"></textarea>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="copyGroupLaunchMessage()" class="cursor-pointer min-h-[42px] rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black">📋 نسخ الرسالة</button>
-        <button type="button" onclick="sendGroupLaunchWhatsApp()" class="cursor-pointer min-h-[42px] rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black">💬 فتح في واتساب</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 3: BACKUP / TRANSFER SETTINGS (JSON)                -->
-  <!-- ========================================================= -->
-  <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-5 space-y-4 border border-slate-200">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-black text-slate-900">⚙️ حفظ ونقل روابط البوابة بين الكمبيوتر والموبايل</h3>
-        <button type="button" onclick="closeBackupModal()" class="cursor-pointer w-8 h-8 rounded-full bg-slate-100 font-black text-slate-600">✕</button>
-      </div>
-      <p class="text-xs text-slate-500 leading-relaxed">
-        تُحفظ روابط تطبيقات الموبايل للبائعين الـ 6 محليًا داخل متصفحك. يمكنك تصديرها كملف صغير لاستيرادها فورًا على موبايلك أو جهاز آخر.
-      </p>
+<!-- ... existing code ... -->
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="exportPortalSettings()" class="cursor-pointer min-h-[42px] rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black">⬇️ تصدير الإعدادات</button>
         <label class="cursor-pointer min-h-[42px] rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-black flex items-center justify-center">
@@ -382,147 +78,43 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-extrabold flex items-center gap-2 max-w-[92vw]">
-    <span id="toast-icon">✅</span>
-    <span id="toast-msg">تم بنجاح</span>
+  <!-- ========================================================= -->
+  <!-- MODAL 4: EDIT MANAGER MOBILE APP URL (PRIVATE LOCAL SAVE) -->
+  <!-- ========================================================= -->
+  <div id="mgr-url-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-5 space-y-4 border border-slate-200">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-black text-slate-900">📱 ربط تطبيق موبايل مدير الفرع (GM App)</h3>
+        <button type="button" onclick="closeManagerUrlModal()" class="cursor-pointer w-8 h-8 rounded-full bg-slate-100 font-black text-slate-600">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 leading-relaxed">
+        الصق رابط <strong>تطبيق مدير الفرع</strong> بعد نشره من ملف الإدارة التجميعي (<code class="bg-slate-100 px-1 rounded">https://script.google.com/macros/s/.../exec</code>). يُحفظ الرابط سريًا على جهازك فقط (وليس على GitHub العام) ويُنقَل تلقائيًا لموبايلك مع ملف الإعدادات.
+      </p>
+      <input id="mgr-url-input" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full min-h-[44px] rounded-2xl border border-slate-300 px-3 py-2 text-xs font-mono font-bold text-slate-800 outline-none focus:border-slate-900" />
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeManagerUrlModal()" class="cursor-pointer px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">إلغاء</button>
+        <button type="button" onclick="saveManagerAppUrl()" class="cursor-pointer px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black">💾 حفظ الرابط</button>
+      </div>
+    </div>
   </div>
 
-  <script>
-    /* =========================================================================
-       ARABIAT EGYPT — MOHANDESSIN BRANCH COMMAND CENTER (v1.0)
-       Single-File Executive Hub uniting all 6 weeks of tools & team assets
-       ========================================================================= */
-
-    var PORTAL_STORAGE_KEY = 'arabiat_mohandessin_command_center_v1';
-
-    var BRANCH_REPS = [
-      { id: 'hossam', name: 'حسام نزيه', initials: 'حن', sheetUrl: 'https://docs.google.com/spreadsheets/d/1kX0qGCC4oFPs_ncu4x7-GFBJuV2x4F1brhdvQkfhXdw/edit', focus: 'Audi 0% + المبيعات القياسية' },
-      { id: 'ahmed',  name: 'أحمد عبدالحليم', initials: 'أع', sheetUrl: 'https://docs.google.com/spreadsheets/d/1YzX5mRZW3o6mx4jKwab72LyXgAlE1DwtAUd4EllberQ/edit', focus: 'Audi 0% + التمويل البنكي' },
-      { id: 'alaa_azab', name: 'علاء العزب', initials: 'عز', sheetUrl: 'https://docs.google.com/spreadsheets/d/1wwpcSx-tRsYsJvLcJ35kFqly1sml92SGxsjWz5vLS3Q/edit', focus: 'SUV (VW / KGM / Citroën)' },
-      { id: 'hala',   name: 'هالة نور', initials: 'هن', sheetUrl: 'https://docs.google.com/spreadsheets/d/1OduZpXOySaAz-P2H0MX91pkqN49jML4f9GerEI5AYMg/edit', focus: 'تنشيط المرحلة 6 + Jetour/Audi' },
-      { id: 'islam',  name: 'إسلام عادل', initials: 'إع', sheetUrl: 'https://docs.google.com/spreadsheets/d/1opFmcnlo9q_eY20xMCNddCIp-xwqyoxGg6clF7rXFk0/edit', focus: 'SUV + عروض البنك الزراعي وSAIB' },
-      { id: 'alaa_haroun', name: 'علاء هارون', initials: 'عه', sheetUrl: 'https://docs.google.com/spreadsheets/d/1NCJjosmQbikTCGB_4pUzMjKU54m1_Qfg2lQTlc8SiGw/edit', focus: 'استقبال الصالة + تنشيط الانتظار' }
-    ];
-
-    var MORNING_TASKS = [
-      { id: 'm1', title: 'دمج ملفات الإيميل الثلاثة (اليومية + الأمانة + KGM)', sub: 'افتح مركز المخزون الحي واضغط "حفظ لقطة اليوم (.json)" لينزل stock.json', link: 'https://gmhusseinz.github.io/arabiat-inventory/', linkLabel: 'فتح المخزون ↗' },
-      { id: 'm2', title: 'رفع stock.json على مستودع GitHub (30 ثانية)', sub: 'ليفتح مخزون اليوم تلقائيًا لكل البائعين الـ 6 داخل تطبيق الموبايل فورًا', link: 'https://github.com/gmhusseinz/arabiat-inventory', linkLabel: 'فتح GitHub ↗' },
-      { id: 'm3', title: 'مراجعة تنبيهات عمود التدقيق (Q) والمتابعات المتأخرة', sub: 'نظرة سريعة على ملف الإدارة التجميعي v2.3 لمعالجة أي متأخر قبل الظهر', link: 'https://docs.google.com/spreadsheets/d/1whdY7BU_c2O9Me5MWmFSQhfQvI-L2ANPNvr4xf4PZYs/edit', linkLabel: 'ملف الإدارة ↗' },
-      { id: 'm4', title: 'تدوير عرض فرع المهندسين (المعرض + جراج 1 + جراج 2)', sub: 'التأكد من جاهزية سيارات الصالة واستكمال نواقص الـ PDI السريعة', link: 'https://gmhusseinz.github.io/arabiat-inventory/', linkLabel: 'فلتر المهندسين ↗' }
-    ];
-
-    var THURSDAY_TASKS = [
-      { id: 't1', title: 'تشغيل منظومة الوكلاء الثلاثة للمخزون والـ Aging', sub: 'نسخ حزمة الوكلاء من تبويب (4) وإصدار مذكرة الإدارة العليا وجدول سحب الأمانة', link: 'https://gmhusseinz.github.io/arabiat-inventory/', linkLabel: 'تبويب الوكلاء ↗' },
-      { id: 't2', title: 'مراجعة حجوزات LOOSE LINK (>10 أيام) والتخصيص بلا عميل', sub: 'تحرير السيارات المعلقة لصالح عملاء المهندسين الجاهزين', link: 'https://gmhusseinz.github.io/arabiat-inventory/', linkLabel: 'رادار الحجوزات ↗' },
-      { id: 't3', title: 'تحليل Top 3 عوائق المرحلة (6) وتنشيطها بالتمويل', sub: 'استخدام حاسبة التمويل (Audi 0% / البنوك الأربعة) لتوليد عروض القسط للعملاء المؤجلين', link: 'https://gmhusseinz.github.io/arabiat-fi/', linkLabel: 'حاسبة التمويل ↗' },
-      { id: 't4', title: 'اجتماع 1-on-1 سريع (5 دقائق لكل بائع من الـ 6)', sub: 'مراجعة التارجت، الصفقات الساخنة (مرحلة 4–5)، وحالات الـ Stage 7 المنتظرة للتسليم', link: 'https://docs.google.com/spreadsheets/d/1whdY7BU_c2O9Me5MWmFSQhfQvI-L2ANPNvr4xf4PZYs/edit', linkLabel: 'تقرير الأداء ↗' }
-    ];
-
-    var portalState = loadPortalState();
-    var toastTimer = null;
-
+  <!-- Toast Notification -->
+<!-- ... existing code ... -->
     function loadPortalState() {
       try {
         var raw = localStorage.getItem(PORTAL_STORAGE_KEY);
         if (raw) {
           var parsed = JSON.parse(raw);
           return {
+            managerAppUrl: parsed.managerAppUrl || '',
             repAppUrls: parsed.repAppUrls || {},
             checks: parsed.checks || {}
           };
         }
       } catch (e) {}
-      return { repAppUrls: {}, checks: {} };
+      return { managerAppUrl: '', repAppUrls: {}, checks: {} };
     }
-
-    function savePortalState() {
-      try {
-        localStorage.setItem(PORTAL_STORAGE_KEY, JSON.stringify(portalState));
-      } catch (e) {}
-      updateHeaderKpis();
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    /* -------------------------------------------------------------------------
-       LIVE PING TO GITHUB stock.json (Shows today's live inventory status)
-       ------------------------------------------------------------------------- */
-    function checkLiveStockStatus() {
-      var pill = document.getElementById('live-stock-pill');
-      fetch('https://gmhusseinz.github.io/arabiat-inventory/stock.json?t=' + Date.now(), { cache: 'no-store' })
-        .then(function(res) { return res.ok ? res.json() : null; })
-        .then(function(data) {
-          if (data && Array.isArray(data.rows) && data.rows.length > 0) {
-            pill.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800';
-            pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>مخزون حي: ' + data.rows.length + ' سيارة (' + escapeHtml(data.refDate || 'اليوم') + ')</span>';
-          } else {
-            pill.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-800';
-            pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>بانتظار رفع stock.json لليوم</span>';
-          }
-        })
-        .catch(function() {
-          pill.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-extrabold text-slate-600';
-          pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-blue-500"></span><span>بوابة المخزون متصلة</span>';
-        });
-    }
-
-    /* -------------------------------------------------------------------------
-       RENDER 6 SALES REPS CARDS & INDIVIDUAL LAUNCH MESSAGES
-       ------------------------------------------------------------------------- */
-    function renderRepsGrid() {
-      var grid = document.getElementById('reps-grid');
-      grid.innerHTML = BRANCH_REPS.map(function(rep) {
-        var appUrl = (portalState.repAppUrls[rep.id] || '').trim();
-        var hasApp = Boolean(appUrl);
-
-        return '' +
-          '<article class="bg-white rounded-3xl border ' + (hasApp ? 'border-emerald-200' : 'border-slate-200') + ' p-4 shadow-sm flex flex-col justify-between space-y-3.5">' +
-            '<div class="flex items-start justify-between gap-2">' +
-              '<div class="flex items-center gap-2.5 min-w-0">' +
-                '<div class="w-10 h-10 rounded-2xl ' + (hasApp ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700') + ' font-black text-sm flex items-center justify-center shrink-0">' + escapeHtml(rep.initials) + '</div>' +
-                '<div class="min-w-0">' +
-                  '<h3 class="text-sm font-black text-slate-900 truncate">' + escapeHtml(rep.name) + '</h3>' +
-                  '<p class="text-[11px] font-bold text-slate-500 truncate">' + escapeHtml(rep.focus) + '</p>' +
-                '</div>' +
-              '</div>' +
-              '<span class="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 ' + (hasApp ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200') + '">' +
-                (hasApp ? 'تطبيق مربوط ✓' : 'بانتظار الرابط') +
-              '</span>' +
-            '</div>' +
-
-            '<div class="space-y-2">' +
-              '<div class="grid grid-cols-2 gap-2">' +
-                '<a href="' + rep.sheetUrl + '" target="_blank" rel="noopener noreferrer" class="min-h-[40px] rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold flex items-center justify-center gap-1 transition">📊 شيت المتابعة</a>' +
-                (hasApp
-                  ? '<a href="' + escapeHtml(appUrl) + '" target="_blank" rel="noopener noreferrer" class="min-h-[40px] rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold flex items-center justify-center gap-1 shadow-sm transition">📱 فتح التطبيق</a>'
-                  : '<button type="button" onclick="openRepUrlModal(\'' + rep.id + '\')" class="cursor-pointer min-h-[40px] rounded-2xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-extrabold flex items-center justify-center gap-1 transition">🔗 ربط التطبيق</button>') +
-              '</div>' +
-
-              '<div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">' +
-                '<button type="button" onclick="openRepUrlModal(\'' + rep.id + '\')" class="cursor-pointer text-[11px] font-bold text-slate-500 hover:text-blue-700">✏️ تعديل رابط التطبيق</button>' +
-                '<button type="button" onclick="copyRepWhatsAppInvite(\'' + rep.id + '\')" class="cursor-pointer text-[11px] font-extrabold text-emerald-700 hover:underline">💬 نسخ رسالة التثبيت</button>' +
-              '</div>' +
-            '</div>' +
-          '</article>';
-      }).join('');
-    }
-
-    function openRepUrlModal(repId) {
-      var rep = BRANCH_REPS.find(function(r) { return r.id === repId; });
-      if (!rep) return;
-      document.getElementById('rep-modal-id').value = rep.id;
-      document.getElementById('rep-modal-title').textContent = '📱 رابط تطبيق الموبايل — ' + rep.name;
-      document.getElementById('rep-modal-url-input').value = portalState.repAppUrls[rep.id] || '';
-      document.getElementById('rep-url-modal').classList.remove('hidden');
-    }
-
-    function closeRepUrlModal() {
-      document.getElementById('rep-url-modal').classList.add('hidden');
-    }
-
+<!-- ... existing code ... -->
     function saveRepMobileUrl() {
       var repId = document.getElementById('rep-modal-id').value;
       var val = document.getElementById('rep-modal-url-input').value.trim();
@@ -533,203 +125,58 @@
       showToast(val ? 'تم حفظ رابط تطبيق الموبايل بنجاح' : 'تم مسح الرابط', '✅');
     }
 
-    function copyRepWhatsAppInvite(repId) {
-      var rep = BRANCH_REPS.find(function(r) { return r.id === repId; });
-      if (!rep) return;
-      var appUrl = (portalState.repAppUrls[rep.id] || '').trim();
-      var lines = [
-        'صباح الخير يا ' + rep.name + ' 🌹',
-        'دي أدوات الشغل اليومية الخاصة بك في *Arabiat Egypt — فرع المهندسين*:',
-        '',
-        appUrl
-          ? ('1️⃣ *تطبيق الموبايل الخاص بك (إضافة عملاء + فيدباك + عمولات):*\n' + appUrl)
-          : ('1️⃣ *ملف المتابعة الخاص بك:*\n' + rep.sheetUrl),
-        '2️⃣ *حاسبة عروض التمويل (4 بنوك + Audi 0%):*\nhttps://gmhusseinz.github.io/arabiat-fi/',
-        '3️⃣ *البحث السريع في المخزون والأمانة:*\nhttps://gmhusseinz.github.io/arabiat-inventory/',
-        '',
-        '📌 *نصيحة سريعة:* افتح الرابط في Safari (آيفون) أو Chrome (أندرويد) واضغط *"إضافة إلى الشاشة الرئيسية"* ليصبح أيقونة تطبيق جاهزة معك في الصالة طوال اليوم! 🚗✨'
-      ];
-      copyTextSafely(lines.join('\n'), 'تم نسخ رسالة التثبيت لـ ' + rep.name + ' — الصقها في واتساب!');
-    }
-
     /* -------------------------------------------------------------------------
-       GROUP LAUNCH KIT MESSAGE
+       MANAGER MOBILE APP URL HANDLERS (PRIVATE LOCAL STORAGE)
        ------------------------------------------------------------------------- */
-    function buildGroupLaunchText() {
-      return [
-        'صباح الخير يا أبطال *فرع المهندسين — Arabiat Egypt* 🚗✨',
-        'بدايةً من اليوم تم تفعيل *منظومة أدوات الصالة السريعة* على الموبايل لتوفير وقت البحث والحسابات ومساعدتنا في إغلاق الصفقات أسرع:',
-        '',
-        '1️⃣ *حاسبة عروض التمويل والمقارنة (4 بنوك + عرض Audi 0%):*',
-        'https://gmhusseinz.github.io/arabiat-fi/',
-        '• تحسب القسط وكاش الاستلام والاستبدال (Trade-in) وتبعث العرض للعميل واتساب في 10 ثوانٍ.',
-        '',
-        '2️⃣ *البحث السريع في المخزون (اليومية + الأمانة + KGM):*',
-        'https://gmhusseinz.github.io/arabiat-inventory/',
-        '• ابحث فورًا بالماركة والفئة والموديل واللون وبضغطة زر اعرف السيارات الجاهزة بدون ملاحظات.',
-        '',
-        '3️⃣ *تطبيق متابعة العملاء الخاص بكل بائع:*',
-        '• سيصلك رابطك الشخصي على الخاص لتسجيل أي عميل جديد في 15 ثانية وتحديث الفيدباك ومتابعة عمولاتك لحظيًا.',
-        '',
-        '📲 *للتثبيت كـ تطبيق على موبايلك:* افتح كل رابط في Safari أو Chrome ← اختر *"إضافة إلى الشاشة الرئيسية (Add to Home Screen)"*.',
-        'بالتوفيق جميعًا لشهر قوي ومليء بالتسليمات! 🏆'
-      ].join('\n');
+    function renderManagerAppButtons() {
+      var url = (portalState.managerAppUrl || '').trim();
+      var hdrLabel = document.getElementById('header-mgr-app-label');
+      var cardLabel = document.getElementById('card-mgr-app-label');
+      if (hdrLabel) hdrLabel.textContent = url ? 'تطبيق المدير ↗' : 'ربط تطبيق المدير';
+      if (cardLabel) cardLabel.textContent = url ? 'فتح تطبيق موبايل المدير ↗' : 'ربط تطبيق موبايل المدير';
     }
 
-    function openGroupLaunchModal() {
-      document.getElementById('group-launch-text').value = buildGroupLaunchText();
-      document.getElementById('group-launch-modal').classList.remove('hidden');
-    }
-    function closeGroupLaunchModal() {
-      document.getElementById('group-launch-modal').classList.add('hidden');
-    }
-    function copyGroupLaunchMessage() {
-      copyTextSafely(document.getElementById('group-launch-text').value, 'تم نسخ رسالة الإطلاق لجروب الفرع!');
-    }
-    function sendGroupLaunchWhatsApp() {
-      var txt = document.getElementById('group-launch-text').value;
-      window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
+    function handleManagerAppClick() {
+      var url = (portalState.managerAppUrl || '').trim();
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        openManagerUrlModal();
+      }
     }
 
-    /* -------------------------------------------------------------------------
-       ROUTINES CHECKLISTS (MORNING & THURSDAY)
-       ------------------------------------------------------------------------- */
-    function renderChecklist(containerId, tasks) {
-      var box = document.getElementById(containerId);
-      box.innerHTML = tasks.map(function(t) {
-        var done = Boolean(portalState.checks[t.id]);
-        return '' +
-          '<div class="rounded-2xl border ' + (done ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200 bg-slate-50/50') + ' p-3.5 flex items-start justify-between gap-3 transition">' +
-            '<label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">' +
-              '<input type="checkbox" ' + (done ? 'checked' : '') + ' onchange="toggleTaskCheck(\'' + t.id + '\', this.checked)" class="mt-0.5 w-5 h-5 rounded accent-emerald-600 shrink-0 cursor-pointer" />' +
-              '<div class="min-w-0">' +
-                '<div class="text-xs sm:text-sm font-black ' + (done ? 'line-through text-emerald-800' : 'text-slate-900') + '">' + escapeHtml(t.title) + '</div>' +
-                '<div class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-relaxed">' + escapeHtml(t.sub) + '</div>' +
-              '</div>' +
-            '</label>' +
-            '<a href="' + t.link + '" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-slate-200 text-[11px] font-extrabold transition">' + escapeHtml(t.linkLabel) + '</a>' +
-          '</div>';
-      }).join('');
+    function openManagerUrlModal() {
+      document.getElementById('mgr-url-input').value = portalState.managerAppUrl || '';
+      document.getElementById('mgr-url-modal').classList.remove('hidden');
     }
 
-    function toggleTaskCheck(taskId, isChecked) {
-      portalState.checks[taskId] = Boolean(isChecked);
+    function closeManagerUrlModal() {
+      document.getElementById('mgr-url-modal').classList.add('hidden');
+    }
+
+    function saveManagerAppUrl() {
+      var val = document.getElementById('mgr-url-input').value.trim();
+      portalState.managerAppUrl = val;
       savePortalState();
-      renderChecklist('morning-checklist', MORNING_TASKS);
-      renderChecklist('thursday-checklist', THURSDAY_TASKS);
+      renderManagerAppButtons();
+      closeManagerUrlModal();
+      showToast(val ? 'تم ربط تطبيق موبايل المدير بنجاح!' : 'تم مسح رابط تطبيق المدير', val ? '📱' : '✅');
     }
-
-    function resetRoutine(type) {
-      var arr = type === 'morning' ? MORNING_TASKS : THURSDAY_TASKS;
-      arr.forEach(function(t) { portalState.checks[t.id] = false; });
-      savePortalState();
-      renderChecklist('morning-checklist', MORNING_TASKS);
-      renderChecklist('thursday-checklist', THURSDAY_TASKS);
-      showToast(type === 'morning' ? 'تم تصفير قائمة الصباح ليوم جديد' : 'تم تصفير قائمة الخميس لأسبوع جديد', '🔄');
-    }
-
-    function updateHeaderKpis() {
-      var appsReady = BRANCH_REPS.filter(function(r) { return Boolean((portalState.repAppUrls[r.id] || '').trim()); }).length;
-      document.getElementById('kpi-apps-ready').textContent = appsReady + ' / ' + BRANCH_REPS.length;
-
-      var mDone = MORNING_TASKS.filter(function(t) { return Boolean(portalState.checks[t.id]); }).length;
-      var mPct = Math.round((mDone / MORNING_TASKS.length) * 100);
-      document.getElementById('kpi-morning-pct').textContent = mPct + '%';
-    }
-
-    /* -------------------------------------------------------------------------
-       BACKUP / TRANSFER PORTAL SETTINGS (JSON)
-       ------------------------------------------------------------------------- */
-    function openBackupModal() { document.getElementById('backup-modal').classList.remove('hidden'); }
-    function closeBackupModal() { document.getElementById('backup-modal').classList.add('hidden'); }
-
-    function exportPortalSettings() {
-      var blob = new Blob([JSON.stringify(portalState, null, 2)], { type: 'application/json' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'arabiat-mohandessin-portal-config.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('تم تنزيل ملف إعدادات البوابة بنجاح', '⬇️');
-    }
-
-    function importPortalSettings(evt) {
-      var file = evt.target && evt.target.files && evt.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          var parsed = JSON.parse(e.target.result);
+<!-- ... existing code ... -->
           portalState = {
+            managerAppUrl: parsed.managerAppUrl || '',
             repAppUrls: parsed.repAppUrls || {},
             checks: parsed.checks || {}
           };
           savePortalState();
+          renderManagerAppButtons();
           renderRepsGrid();
           renderChecklist('morning-checklist', MORNING_TASKS);
           renderChecklist('thursday-checklist', THURSDAY_TASKS);
           closeBackupModal();
           showToast('تم استيراد روابط البوابة بنجاح!', '✅');
-        } catch (err) {
-          showToast('ملف الإعدادات غير صالح', '⚠️');
-        }
-      };
-      reader.readAsText(file);
-      evt.target.value = '';
-    }
-
-    /* -------------------------------------------------------------------------
-       NAVIGATION, CLIPBOARD & TOAST
-       ------------------------------------------------------------------------- */
-    function switchTab(num) {
-      for (var i = 1; i <= 3; i++) {
-        var panel = document.getElementById('tab-panel-' + i);
-        var btn = document.getElementById('tab-btn-' + i);
-        if (panel) panel.classList.toggle('hidden', i !== num);
-        if (btn) {
-          btn.className = (i === num)
-            ? 'cursor-pointer min-h-[38px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-white text-blue-700 shadow-sm transition'
-            : 'cursor-pointer min-h-[38px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
-        }
-      }
-    }
-
-    function copyTextSafely(text, successMsg) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.top = '0';
-        ta.style.left = '0';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(ok ? successMsg : 'انسخ النص يدويًا (Ctrl+C)', ok ? '📋' : '⚠️');
-      } catch (e) {
-        showToast('انسخ النص يدويًا (Ctrl+C)', '⚠️');
-      }
-    }
-
-    function showToast(msg, icon) {
-      var box = document.getElementById('toast-box');
-      document.getElementById('toast-icon').textContent = icon || '✅';
-      document.getElementById('toast-msg').textContent = msg;
-      box.classList.remove('hidden');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() { box.classList.add('hidden'); }, 3200);
-    }
-
-    (function initPortal() {
-      try {
-        var todayText = new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-        document.getElementById('today-arabic-date').textContent = '📅 ' + todayText;
-      } catch (e) {}
+<!-- ... existing code ... -->
+      renderManagerAppButtons();
       renderRepsGrid();
       renderChecklist('morning-checklist', MORNING_TASKS);
       renderChecklist('thursday-checklist', THURSDAY_TASKS);
